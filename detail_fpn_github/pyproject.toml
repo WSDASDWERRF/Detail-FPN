@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detail-fpn"
+version = "0.1.0"
+description = "Full-resolution detail branch for ConvNeXt-Tiny FPN CT segmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "tifffile>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+detail-train = "detailseg.train:main"
+detail-predict = "detailseg.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

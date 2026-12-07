@@ -113,40 +113,6 @@ detail-predict \
 The predictor uses 256² windows, stride 192 and probability averaging, then
 thresholds at 0.5 by default. `--z-start/--z-stop` restrict the slice range.
 
-## Results on CS1 (D-reference)
-
-D is the TWS output `output-cs1-micro`, used as a **pseudo-reference**, not
-verified human truth. Values below are three-seed means on the 144-slice
-evaluation block; the evaluation region had already been explored, so this is
-not a new blind test or cross-core validation.
-
-| model | Dice | D-boundary Dice | D-boundary recall |
-|---|---:|---:|---:|
-| ConvNeXt-Tiny FPN | 0.8484 | 0.3865 | 0.5480 |
-| **Detail-FPN** | **0.8569** | **0.4186** | **0.5740** |
-
-The detail branch improves pooled Dice and boundary overlap, but it does **not**
-consistently fix core-edge recall: over the three seeds, core-edge recall was
-0.9314 / 0.9145 / 0.9019 for Detail-FPN versus 0.9286 / 0.9109 / 0.9365 for the
-baseline. The gain is therefore a boundary-overlap gain, not a complete
-solution to thin-structure omission. See `MODEL_CARD.md`.
-
-## Limitations
-
-- **Reference, not truth.** All metrics are relative to a TWS pseudo-reference;
-  they are not human-annotation accuracy.
-- **Single core.** CS1 is one volcanic-rock core. The 64³ windows, seeds and
-  directions are not independent cores.
-- **No permeability.** Full-volume transport values from the accompanying study
-  are synthetic geometry-dependent proxies, not measured permeability or
-  calibrated geological properties.
-- **Post-hoc components are excluded.** The 12-model consensus gate and the
-  full-volume analyses are evaluation-side work; they are not part of this
-  model's forward pass.
-- **Preprocessing matters.** The model expects normalized grayscale slices in
-  the same orientation and intensity convention as training. Applying it to a
-  new scanner or core is a domain-shift experiment, not a validated
-  generalization result.
 
 ## Tests
 
